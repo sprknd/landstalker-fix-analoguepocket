@@ -20,8 +20,8 @@
     <a class="brand" href="./">랜드스토커 실기기 패치</a>
     <nav>
       <a href="./#patcher">웹 패처</a>
-      <a href="report.html?doc=ANALYSIS_AND_FIX_REPORT">분석 보고서</a>
-      <a href="report.html?doc=CONTROLS_IMPROVEMENT_REPORT">조작 개선 보고서</a>
+      <a href="report.html?doc=ANALYSIS_AND_FIX_REPORT">버그 분석과 수정 기록</a>
+      <a href="report.html?doc=CONTROLS_IMPROVEMENT_REPORT">조작 개선 기록</a>
     </nav>
     <span class="gold">v1.3</span>
   </div>
@@ -41,8 +41,8 @@
 <script>
 (function () {
   var DOCS = {
-    ANALYSIS_AND_FIX_REPORT: "분석 및 수정 보고서",
-    CONTROLS_IMPROVEMENT_REPORT: "조작 개선 보고서"
+    ANALYSIS_AND_FIX_REPORT: "버그 분석과 수정 기록",
+    CONTROLS_IMPROVEMENT_REPORT: "조작 개선 기록"
   };
   var key = new URLSearchParams(location.search).get("doc");
   if (!DOCS[key]) key = "ANALYSIS_AND_FIX_REPORT";

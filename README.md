@@ -75,8 +75,8 @@ python3 tools/bps.py apply "Landstalker - Koutei no Zaihou (J-K v20130927).md" \
 
 GitHub Page에서도 볼 수 있습니다.
 
-- [분석 및 수정 종합 보고서](docs/ANALYSIS_AND_FIX_REPORT.md), [웹에서 보기](https://sprknd.github.io/landstalker-fix-analoguepocket/report.html?doc=ANALYSIS_AND_FIX_REPORT)
-- [조작 개선 (AltControls) 보고서](docs/CONTROLS_IMPROVEMENT_REPORT.md), [웹에서 보기](https://sprknd.github.io/landstalker-fix-analoguepocket/report.html?doc=CONTROLS_IMPROVEMENT_REPORT)
+- [버그 분석과 수정 기록](docs/ANALYSIS_AND_FIX_REPORT.md), [웹에서 보기](https://sprknd.github.io/landstalker-fix-analoguepocket/report.html?doc=ANALYSIS_AND_FIX_REPORT)
+- [조작 개선 기록](docs/CONTROLS_IMPROVEMENT_REPORT.md), [웹에서 보기](https://sprknd.github.io/landstalker-fix-analoguepocket/report.html?doc=CONTROLS_IMPROVEMENT_REPORT)
 
 ## 7. 세이브 변환 유틸리티 (`convert_save.py`)
 
@@ -92,7 +92,7 @@ python3 convert_save.py "savefile.sav"
 ├── patches/                 # BPS 델타 패치 (v1.3, 2종)
 ├── tools/bps.py             # 의존성 없는 BPS 적용/생성 도구
 ├── convert_save.py          # ericlewis <-> Spiritualized 세이브 변환기
-└── docs/                    # GitHub Pages (웹 패처) + 기술 보고서
+└── docs/                    # GitHub Pages (웹 패처) + 기술 문서
 ```
 
 ## 크레딧 & 고지
