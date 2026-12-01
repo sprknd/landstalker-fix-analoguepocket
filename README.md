@@ -11,10 +11,12 @@
 
 ## 1. 패치 파일
 
+[v1.3 릴리스](https://github.com/sprknd/landstalker-fix-analoguepocket/releases/tag/v1.3)에서 받을 수 있습니다. 저장소의 `patches/` 폴더에도 같은 파일이 있습니다.
+
 | 패치 파일 | 조작 방식 | 결과 CRC32 | 결과 MD5 | 헤더 체크섬 |
 | :--- | :--- | :---: | :---: | :---: |
-| [`patches/Landstalker-JK-Fixed-AltControls-v1.3.bps`](patches/Landstalker-JK-Fixed-AltControls-v1.3.bps) | **개선 조작 (추천)** — 십자키 하나로 4대각선 즉시 이동 | `5DD26D8D` | `32f88a59ed30a91c4483e309c6dcb39b` | `0xE753` |
-| [`patches/Landstalker-JK-Fixed-v1.3.bps`](patches/Landstalker-JK-Fixed-v1.3.bps) | **오리지널 조작** — 원작 축 고정 조작 유지 | `CA7E0C15` | `f9f95d013d6dd767774c1194eac4d5b7` | `0xCE9F` |
+| [`Landstalker-JK-Fixed-AltControls-v1.3.bps`](https://github.com/sprknd/landstalker-fix-analoguepocket/releases/tag/v1.3) | **개선 조작 (추천)**: ↑ ↗, → ↘, ↓ ↙, ← ↖ 로 방향 고정 | `5DD26D8D` | `32f88a59ed30a91c4483e309c6dcb39b` | `0xE753` |
+| [`Landstalker-JK-Fixed-v1.3.bps`](https://github.com/sprknd/landstalker-fix-analoguepocket/releases/tag/v1.3) | **원작 조작**: 버그 수정만 적용 | `CA7E0C15` | `f9f95d013d6dd767774c1194eac4d5b7` | `0xCE9F` |
 
 ## 2. 필요한 베이스 롬
 
@@ -32,15 +34,15 @@ BPS 포맷은 원본과 결과의 CRC32를 내장하고 있어 잘못된 롬에 
 
 ## 3. 패치 적용 방법
 
-### 방법 A — 웹 패처 (가장 쉬움)
+### 방법 A: 웹 패처 (가장 쉬움)
 1. https://sprknd.github.io/landstalker-fix-analoguepocket/#patcher 접속
 2. 베이스 롬 선택 → 조작 방식 선택 → **패치 적용하기**
 
-### 방법 B — Rom Patcher JS / Floating IPS (Flips)
-1. 위 표에서 원하는 `.bps` 파일을 다운로드
+### 방법 B: Rom Patcher JS / Floating IPS (Flips)
+1. [v1.3 릴리스](https://github.com/sprknd/landstalker-fix-analoguepocket/releases/tag/v1.3)에서 원하는 `.bps` 파일을 다운로드
 2. [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/) 또는 Flips에서 ROM = 베이스 롬, Patch = `.bps` 지정 후 적용
 
-### 방법 C — 명령줄 (Python 3, 추가 설치 불필요)
+### 방법 C: 명령줄 (Python 3, 추가 설치 불필요)
 ```bash
 python3 tools/bps.py apply "Landstalker - Koutei no Zaihou (J-K v20130927).md" \
   patches/Landstalker-JK-Fixed-AltControls-v1.3.bps \
@@ -65,10 +67,10 @@ python3 tools/bps.py apply "Landstalker - Koutei no Zaihou (J-K v20130927).md" \
 
 ## 5. 버전 이력
 
-- **v1.3** — 세이브 "복사하기" 결함 수정 (쓰기 보호 해제, 복사 루프 버퍼링)
-- **v1.2** — 호수의 신전 프리징 해결, 한글 폰트 렌더러 재설계, Alternate Controls 적용
-- **v1.1** — 리셋 벡터 복구 및 `$A130F1` SRAM 트랜잭션 핸들러 최초 구축
-- **v1.0 (20130927)** — 2013년 배포된 오리지널 한글 패치 (베이스 롬)
+- **v1.3**: 세이브 "복사하기" 결함 수정 (쓰기 보호 해제, 복사 루프 버퍼링)
+- **v1.2**: 호수의 신전 프리징 해결, 한글 폰트 렌더러 재설계, Alternate Controls 적용
+- **v1.1**: 리셋 벡터 복구 및 `$A130F1` SRAM 트랜잭션 핸들러 최초 구축
+- **v1.0 (20130927)**: 2013년 배포된 오리지널 한글 패치 (베이스 롬)
 
 ## 6. 기술 문서
 

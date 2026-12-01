@@ -231,3 +231,4 @@ footer { padding: 8px 0 48px; color: var(--muted); text-align: center; }
   .hud nav { gap: 12px; }
 }
 .status:empty { min-height: 0; margin: 0; }
+.keymap { display: block; width: 100%; max-width: 360px; height: auto; margin: 10px 0; }
