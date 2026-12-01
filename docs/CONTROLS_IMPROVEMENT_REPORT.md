@@ -53,7 +53,7 @@ HandleUpButton:
 
 ## 3. 조작 개선 패치 (Alternate Controls) 구현 상세
 
-해외 롬해킹 커뮤니티(Jon Najar, M.I.J.E.T.)에서 정립된 **"Alternate Controls"** 방식을 분석하여, 현재의 한글 패치 및 Analogue Pocket 픽스 롬에 직접 포팅·적용했습니다.
+해외 롬해킹 커뮤니티(Jon Najar, M.I.J.E.T.)에서 정립된 **"Alternate Controls"** 방식을 분석하여, 현재의 한글 패치 및 Analogue Pocket 픽스 롬에 직접 포팅해 적용했습니다.
 
 ### 3.1 구현 원리
 기존의 불필요하고 복잡한 "현재 축 검사 및 조건 분기(`HandleUpButton` 등)"를 완전히 우회하고, **십자키 단일 입력을 엔진 내 4대각선 이동 벡터 서브루틴으로 즉각 직속 분기(Direct Branch)**하도록 점프 테이블을 재작성했습니다.

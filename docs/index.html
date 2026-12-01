@@ -3,215 +3,193 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Landstalker 한글판 수정 패치</title>
-<meta name="description" content="메가드라이브 랜드스토커 2013 한글 패치판의 Analogue Pocket·실기 프리징 및 세이브 버그를 수정하는 BPS 델타 패치와 웹 패처">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<title>랜드스토커 실기기 패치</title>
+<meta name="description" content="랜드스토커 2013 한글 패치판이 Analogue Pocket과 실기에서 멈추는 문제를 고친 BPS 패치">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neodgm/neodgm-webfont@1.600/neodgm/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neodgm/neodgm-webfont@1.600/neodgm_code/style.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="topbar">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="heart" viewBox="0 0 7 6"><path shape-rendering="crispEdges" fill="#ff7fb4" d="M1 0h2v1H1zM4 0h2v1H4zM0 1h7v2H0zM1 3h5v1H1zM2 4h3v1H2zM3 5h1v1H3z"/></symbol>
+</svg>
+
+<header class="hud">
   <div class="wrap">
-    <a class="brand" href="#">LANDSTALKER FIX</a>
+    <span class="hearts" aria-hidden="true"><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg></span>
+    <a class="brand" href="#">랜드스토커 실기기 패치</a>
     <nav>
       <a href="#patcher">웹 패처</a>
       <a href="#fixes">수정 내역</a>
-      <a href="#guide">패치 가이드</a>
-      <a href="#pocket">Analogue Pocket</a>
+      <a href="#guide">적용 방법</a>
+      <a href="#pocket">포켓</a>
       <a href="#docs">기술 문서</a>
     </nav>
+    <span class="gold">v1.3</span>
   </div>
 </header>
 
 <main class="wrap">
   <section class="hero">
-    <h1>Landstalker</h1>
-    <div class="sub">황제의 보물 · 한글판 통합 수정 패치 v1.3</div>
-    <div class="badges">
-      <span class="badge">Analogue Pocket</span>
-      <span class="badge">실기 · 플래시카트</span>
-      <span class="badge">BlastEm 검증</span>
-      <span class="badge">BPS 델타 패치</span>
+    <h1>랜드스토커 실기기 패치</h1>
+    <img class="diorama" src="img/diorama.svg" width="575" height="410" alt="검은 허공에 떠 있는 아이소메트릭 돌방. 벽돌 벽, 횃불, 계단, 보물상자, 떠 있는 점프 블록이 있다.">
+    <div class="window talk">
+      <p class="typed" id="typed">2013년 한글 패치판은 Analogue Pocket이나 실기 카트리지에서 검은 화면으로 멈추곤 했습니다. 그 문제를 고친 패치입니다.</p>
+      <div class="menu">
+        <a href="#patcher">웹에서 패치하기</a>
+        <a href="https://github.com/sprknd/landstalker-fix-analoguepocket/tree/main/patches">패치 파일 받기</a>
+        <a href="#docs">기술 문서</a>
+      </div>
     </div>
-
-    <!-- isometric scene: grass tiles, stone pillar, treasure chest -->
-    <svg class="iso-scene" viewBox="0 0 520 230" role="img" aria-label="쿼터뷰 풀밭 위의 돌기둥과 보물상자">
-      <defs>
-        <linearGradient id="g-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cc25f"/><stop offset="1" stop-color="#3c9447"/></linearGradient>
-      </defs>
-      <!-- ground slab -->
-      <polygon points="260,70 480,160 260,250 40,160" fill="url(#g-top)" stroke="#1d4f27" stroke-width="3" transform="translate(0,-40)"/>
-      <polygon points="40,120 260,210 260,230 40,140" fill="#6b4423" stroke="#2b1708" stroke-width="2"/>
-      <polygon points="260,210 480,120 480,140 260,230" fill="#452a14" stroke="#2b1708" stroke-width="2"/>
-      <!-- tile lines -->
-      <g stroke="#2f7a3a" stroke-width="1.5" opacity=".8">
-        <line x1="95" y1="98" x2="315" y2="188"/><line x1="150" y1="75" x2="370" y2="165"/><line x1="205" y1="53" x2="425" y2="143"/>
-        <line x1="95" y1="143" x2="315" y2="53"/><line x1="150" y1="165" x2="370" y2="75"/><line x1="205" y1="188" x2="425" y2="98"/>
-      </g>
-      <!-- stone pillar -->
-      <g transform="translate(150,30)">
-        <polygon points="0,60 30,72 30,132 0,120" fill="#8c7b52" stroke="#3d2f16" stroke-width="2"/>
-        <polygon points="30,72 60,60 60,120 30,132" fill="#6e5f3b" stroke="#3d2f16" stroke-width="2"/>
-        <polygon points="0,60 30,48 60,60 30,72" fill="#e8dcb6" stroke="#3d2f16" stroke-width="2"/>
-        <line x1="0" y1="90" x2="30" y2="102" stroke="#3d2f16"/><line x1="30" y1="102" x2="60" y2="90" stroke="#3d2f16"/>
-      </g>
-      <!-- treasure chest -->
-      <g transform="translate(290,80)">
-        <polygon points="0,30 34,44 34,72 0,58" fill="#9b3d16" stroke="#2b1004" stroke-width="2"/>
-        <polygon points="34,44 70,30 70,58 34,72" fill="#74280c" stroke="#2b1004" stroke-width="2"/>
-        <polygon points="0,30 36,16 70,30 34,44" fill="#c4582a" stroke="#2b1004" stroke-width="2"/>
-        <polygon points="0,30 34,44 34,50 0,36" fill="#f2c443" stroke="#2b1004" stroke-width="1"/>
-        <polygon points="34,44 70,30 70,36 34,50" fill="#a8741a" stroke="#2b1004" stroke-width="1"/>
-        <rect x="46" y="44" width="8" height="10" fill="#f2c443" stroke="#2b1004" transform="skewY(-21)"/>
-      </g>
-      <!-- sparkle -->
-      <g fill="#fff2a8">
-        <polygon points="372,50 376,62 388,66 376,70 372,82 368,70 356,66 368,62"><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></polygon>
-        <polygon points="120,40 122,46 128,48 122,50 120,56 118,50 112,48 118,46"><animate attributeName="opacity" values=".2;1;.2" dur="2.2s" repeatCount="indefinite"/></polygon>
-      </g>
-    </svg>
   </section>
 
-  <section class="box" id="intro">
-    <h2><span class="gem"></span>이 패치는 무엇인가요?</h2>
-    <p>메가드라이브 ARPG 『랜드스토커 - 황제의 보물』의 <strong>2013년 한글 패치판(v20130927)</strong>은 PC 에뮬레이터에서는 돌아가지만, <strong>Analogue Pocket(openFPGA)·실기·플래시카트</strong>에서는 부팅 블랙스크린, 세이브 로드 프리징 등이 발생합니다.</p>
-    <p>이 프로젝트는 그 버그들을 바이너리 수준에서 고친 <strong>델타 패치(BPS)</strong>만 배포합니다. 롬 파일은 포함되어 있지 않으니, 직접 보유한 롬에 패치를 적용해 주세요.</p>
+  <section class="window" id="screen">
+    <h2 class="label">패치 후 화면</h2>
+    <figure class="screen" style="margin-top:14px">
+      <img src="img/title.png" width="640" height="480" alt="한글 부제 '황제의 재보'가 표시된 랜드스토커 타이틀 화면">
+    </figure>
+    <p class="muted" style="text-align:center">개선 조작 버전을 BlastEm에서 실행한 타이틀 화면</p>
   </section>
 
-  <section class="box" id="patcher">
-    <h2><span class="gem"></span>웹 패처 — 브라우저에서 바로 적용</h2>
-    <p class="note">롬 파일은 서버로 전송되지 않고 내 컴퓨터의 브라우저 안에서만 처리됩니다.</p>
-    <div class="steps">
-      <div>
-        <div class="step-title"><b>1</b>베이스 롬 선택</div>
-        <label class="drop" id="drop">
-          <input type="file" id="romfile" accept=".md,.bin,.gen,.smd">
-          <div class="big">여기를 눌러 롬을 선택하거나 끌어다 놓으세요</div>
-          <div class="note">2013 한글 패치 롬 · 2,490,368 bytes · CRC32 <code>E6540237</code></div>
+  <section class="window" id="patcher">
+    <h2 class="label">웹 패처</h2>
+    <p class="muted">롬 파일은 브라우저 안에서만 처리되고 어디에도 올라가지 않습니다.</p>
+    <div class="step" style="margin-top:18px">
+      <div class="step-title">1. 베이스 롬 고르기</div>
+      <label class="drop" id="drop">
+        <input type="file" id="romfile" accept=".md,.bin,.gen,.smd">
+        <div>클릭해서 롬을 고르거나 여기로 끌어다 놓으세요</div>
+        <div class="muted">2013 한글 패치 롬 (CRC32 <code>E6540237</code>)</div>
+      </label>
+      <div class="status" id="romstatus" aria-live="polite"></div>
+    </div>
+    <div class="step">
+      <div class="step-title">2. 조작 방식 고르기</div>
+      <div class="choices">
+        <label class="choice">
+          <input type="radio" name="variant" value="alt" checked>
+          <strong>개선 조작 (추천)</strong>
+          <span>십자키 한 방향만 눌러도 대각선으로 움직입니다. 대각선 입력이 뻑뻑한 포켓에서 편합니다.</span>
         </label>
-        <div class="status" id="romstatus" aria-live="polite"></div>
+        <label class="choice">
+          <input type="radio" name="variant" value="vanilla">
+          <strong>원작 조작</strong>
+          <span>조작은 원작 그대로 두고 버그 수정만 넣었습니다.</span>
+        </label>
       </div>
-      <div>
-        <div class="step-title"><b>2</b>조작 방식 선택</div>
-        <div class="choices">
-          <label class="choice">
-            <input type="radio" name="variant" value="alt" checked>
-            <div class="card"><strong>개선 조작 (AltControls)</strong><span class="rec">추천</span>
-              <span>십자키 ▲▼◀▶ 하나로 쿼터뷰 4대각선 즉시 이동. 십자형 D-패드에 최적.</span></div>
-          </label>
-          <label class="choice">
-            <input type="radio" name="variant" value="vanilla">
-            <div class="card"><strong>오리지널 조작 (Vanilla)</strong>
-              <span>원작 고유의 축 고정 조작을 그대로 유지. 버그 수정만 적용.</span></div>
-          </label>
-        </div>
-      </div>
-      <div>
-        <div class="step-title"><b>3</b>패치 &amp; 다운로드</div>
-        <button class="btn" id="patchbtn" disabled>▶ 패치 적용하기</button>
-        <div class="status" id="patchresult" aria-live="polite"></div>
-      </div>
+    </div>
+    <div class="step">
+      <div class="step-title">3. 패치하고 내려받기</div>
+      <button class="btn" id="patchbtn" disabled>패치 적용</button>
+      <div class="status" id="patchresult" aria-live="polite"></div>
     </div>
   </section>
 
-  <section class="box" id="fixes">
-    <h2><span class="gem"></span>수정 내역 (v1.3)</h2>
-    <ul class="fixes">
-      <li><strong>부팅 블랙스크린 / 프리징 해결</strong> — 상시 켜져 있던 SRAM 뱅크(<code>$A130F1</code>)를 세이브·로드 순간에만 여닫는 트랜잭션 핸들러(<code>0x1FFB00</code>)로 재구축. 엄격한 매퍼를 쓰는 FPGA·실기에서도 폰트·대사 롬을 정상적으로 읽습니다.</li>
-      <li><strong>부팅 벡터 · 대사 루틴 정상화</strong> — 변조된 리셋 벡터를 <code>0x0005E4</code>로 복구하고 대사 렌더러 안의 뱅크 전환 잔재 코드를 제거.</li>
-      <li><strong>호수의 신전 세이브 로드 프리징 수정</strong> — 장소명 "호수의 신전"(305번 맵)의 길이 바이트 오타(11→12) 수정.</li>
-      <li><strong>등대의 동굴 문자열 수정</strong> — 누락된 공백 바이트를 보충하여 동일 유형의 프리징 위험 제거.</li>
-      <li><strong>한글 폰트 렌더러 방어적 재설계</strong> — 홀수 길이 문자열에서 무한 루프에 빠지던 <code>0x223000</code> 루틴을 글자 수 단위 카운터로 재작성.</li>
-      <li><strong>세이브 "복사하기" 수정</strong> — 쓰기 보호 비트를 해제(<code>$A130F1 = $01</code>)하고 SRAM→SRAM 복사를 레지스터 버퍼링으로 안정화.</li>
-      <li><strong>개선 조작 (AltControls 버전 한정)</strong> — 방향 점프 테이블을 재작성하여 축 잠금 없이 단일 십자키로 대각선 이동.</li>
+  <section class="window talk" id="fixes">
+    <h2 class="label">수정 내역</h2>
+    <ul class="fixes" style="margin-top:10px">
+      <li><strong>포켓과 실기에서 검은 화면으로 멈추던 문제</strong>
+        <p>원래 패치는 부팅 때부터 SRAM을 켜 두는데, 엄격한 하드웨어에서는 이 때문에 한글 폰트와 대사가 있는 영역을 읽지 못합니다. 세이브하고 불러오는 순간에만 SRAM을 켜도록 바꿨습니다.</p></li>
+      <li><strong>호수의 신전 세이브를 불러오면 멈추던 문제</strong>
+        <p>장소 이름 "호수의 신전"의 길이 값이 한 바이트 모자라서 글자 출력이 끝나지 않았습니다. 길이 값을 고치고 출력 루틴도 다시 썼습니다. "등대의 동굴"도 같은 문제라 함께 고쳤습니다.</p></li>
+      <li><strong>세이브 복사하기가 안 되던 문제</strong>
+        <p>SRAM 쓰기 보호 비트가 켜진 채로 복사를 하고 있었습니다.</p></li>
+      <li><strong>개선 조작 (개선 조작 버전만)</strong>
+        <p>원작은 캐릭터가 서 있는 축에 따라 같은 키가 다른 방향으로 움직입니다. 키마다 방향을 하나로 고정했습니다.</p></li>
     </ul>
   </section>
 
-  <section class="box" id="guide">
-    <h2><span class="gem"></span>패치 가이드</h2>
-
-    <h3>준비물: 베이스 롬</h3>
-    <p>2013년 한글 패치(제작: Cyzero)가 적용된 롬이 필요합니다. 일본판 원본 롬에는 바로 적용되지 않습니다.</p>
-    <div class="stone">
+  <section class="window" id="guide">
+    <h2 class="label">적용 방법</h2>
+    <p style="margin-top:10px">일본판 원본이 아니라 2013년 한글 패치(Cyzero님 제작)가 적용된 롬이 있어야 합니다.</p>
+    <div class="table-wrap">
       <table>
-        <tr><th>항목</th><th>값</th></tr>
-        <tr><td>파일 예시</td><td><code>Landstalker - Koutei no Zaihou (J-K v20130927).md</code></td></tr>
-        <tr><td>크기</td><td>2,490,368 bytes</td></tr>
-        <tr><td>CRC32</td><td><code>E6540237</code></td></tr>
-        <tr><td>MD5</td><td><code>7bf934a8cb994905cb84f72bfd013731</code></td></tr>
-        <tr><td>SHA-1</td><td><code>af6b4f01ce54291c73bce13618dc15e81c68e5e4</code></td></tr>
+        <tr><th>파일</th><td><code>Landstalker - Koutei no Zaihou (J-K v20130927).md</code></td></tr>
+        <tr><th>크기</th><td>2,490,368 bytes</td></tr>
+        <tr><th>CRC32</th><td><code>E6540237</code></td></tr>
+        <tr><th>MD5</th><td><code>7bf934a8cb994905cb84f72bfd013731</code></td></tr>
+        <tr><th>SHA-1</th><td><code>af6b4f01ce54291c73bce13618dc15e81c68e5e4</code></td></tr>
       </table>
     </div>
 
-    <h3>방법 A — 이 페이지의 웹 패처 (가장 쉬움)</h3>
-    <p>위의 <a href="#patcher">웹 패처</a>에서 롬을 선택하고 버튼만 누르면 됩니다.</p>
+    <h3>웹 패처</h3>
+    <p>위의 <a href="#patcher">웹 패처</a>에서 롬을 고르고 버튼을 누르면 됩니다.</p>
 
-    <h3>방법 B — Rom Patcher JS / Floating IPS</h3>
+    <h3>Rom Patcher JS 또는 Floating IPS</h3>
     <ol class="guide">
-      <li>GitHub 저장소의 <a href="https://github.com/sprknd/landstalker-fix-analoguepocket/tree/main/patches"><code>patches/</code></a> 폴더에서 원하는 <code>.bps</code> 파일을 받습니다.</li>
-      <li><a href="https://www.marcrobledo.com/RomPatcher.js/" rel="noopener">Rom Patcher JS</a>(웹) 또는 Floating IPS(Flips)를 엽니다.</li>
-      <li>ROM에 베이스 롬, Patch에 <code>.bps</code> 파일을 지정하고 적용합니다.</li>
+      <li>저장소의 <a href="https://github.com/sprknd/landstalker-fix-analoguepocket/tree/main/patches">patches</a> 폴더에서 <code>.bps</code> 파일을 받습니다.</li>
+      <li><a href="https://www.marcrobledo.com/RomPatcher.js/" rel="noopener">Rom Patcher JS</a>나 Floating IPS에서 롬과 패치 파일을 고르고 적용합니다.</li>
     </ol>
 
-    <h3>방법 C — 명령줄 (Python 3, 추가 설치 불필요)</h3>
+    <h3>명령줄 (Python 3)</h3>
 <pre><code>git clone https://github.com/sprknd/landstalker-fix-analoguepocket.git
 cd landstalker-fix-analoguepocket
 python3 tools/bps.py apply "Landstalker - Koutei no Zaihou (J-K v20130927).md" \
   patches/Landstalker-JK-Fixed-AltControls-v1.3.bps \
   "Landstalker - Koutei no Zaihou (J-K Fixed AltControls v1.3).md"</code></pre>
 
-    <h3>결과물 확인</h3>
-    <div class="stone">
+    <h3>결과 확인</h3>
+    <div class="table-wrap">
       <table>
-        <tr><th>패치</th><th>결과 CRC32</th><th>MD5</th><th>헤더 체크섬</th></tr>
-        <tr><td><code>Landstalker-JK-Fixed-AltControls-v1.3.bps</code></td><td><code>5DD26D8D</code></td><td><code>32f88a59ed30a91c4483e309c6dcb39b</code></td><td><code>0xE753</code></td></tr>
-        <tr><td><code>Landstalker-JK-Fixed-v1.3.bps</code></td><td><code>CA7E0C15</code></td><td><code>f9f95d013d6dd767774c1194eac4d5b7</code></td><td><code>0xCE9F</code></td></tr>
+        <tr><th>개선 조작</th><td>CRC32 <code>5DD26D8D</code><br>MD5 <code>32f88a59ed30a91c4483e309c6dcb39b</code></td></tr>
+        <tr><th>원작 조작</th><td>CRC32 <code>CA7E0C15</code><br>MD5 <code>f9f95d013d6dd767774c1194eac4d5b7</code></td></tr>
       </table>
     </div>
-    <p class="note">BPS는 원본·결과 CRC32를 내장하고 있어, 잘못된 롬에 적용하면 자동으로 거부됩니다.</p>
+    <p class="muted">BPS 파일에는 원본과 결과의 CRC32가 들어 있어서, 다른 롬에 적용하려 하면 패처가 거부합니다.</p>
   </section>
 
-  <section class="box" id="pocket">
-    <h2><span class="gem"></span>Analogue Pocket에서 플레이하기</h2>
-    <ol class="guide">
-      <li>패치된 <code>.md</code> 파일을 SD 카드의 Genesis 코어 롬 폴더(예: <code>Assets/genesis/common/</code>)에 복사합니다.</li>
-      <li>openFPGA 메뉴에서 Genesis / Mega Drive 코어(ericlewis, Spiritualized 등)를 실행하고 롬을 불러옵니다.</li>
-      <li>기존 세이브(<code>.sav</code>)는 파일명만 새 롬과 맞추면 버전 간에 그대로 호환됩니다.</li>
+  <section class="window talk" id="pocket">
+    <h2 class="label">Analogue Pocket에서 하기</h2>
+    <ol class="guide" style="margin-top:10px">
+      <li>패치한 <code>.md</code> 파일을 SD 카드의 Genesis 코어 롬 폴더(보통 <code>Assets/genesis/common/</code>)에 넣습니다.</li>
+      <li>openFPGA 메뉴에서 Genesis 코어를 실행하고 롬을 불러옵니다.</li>
+      <li>예전 세이브 파일은 이름만 새 롬과 맞춰 주면 그대로 이어서 할 수 있습니다.</li>
     </ol>
-    <h3>코어를 바꿨더니 세이브가 사라졌다면?</h3>
-    <p>ericlewis 코어(64KB 패킹)와 Spiritualized 코어(128KB 인터리브)는 세이브 형식이 다릅니다. 저장소의 <code>convert_save.py</code>가 형식을 자동 감지해 상호 변환합니다.</p>
+    <h3>코어를 바꿨더니 세이브가 안 보일 때</h3>
+    <p>ericlewis 코어와 Spiritualized 코어는 세이브 형식이 다릅니다. 저장소의 <code>convert_save.py</code>로 변환하면 됩니다.</p>
 <pre><code>python3 convert_save.py "savefile.sav"</code></pre>
   </section>
 
-  <section class="box" id="docs">
-    <h2><span class="gem"></span>기술 문서</h2>
-    <p>역어셈블 분석, 바이트 단위 수정 내역, 검증 과정을 정리한 보고서입니다.</p>
-    <div class="doc-links">
-      <a class="doc-card" href="report.html?doc=ANALYSIS_AND_FIX_REPORT">
-        <strong>📜 분석 및 수정 종합 보고서</strong>
-        <span>SRAM 매퍼 충돌, 호수의 신전 무한 루프, 세이브 복사 결함, 코어 간 세이브 포맷 차이</span>
+  <section class="window" id="docs">
+    <h2 class="label">기술 문서</h2>
+    <div class="docs" style="margin-top:10px">
+      <a href="report.html?doc=ANALYSIS_AND_FIX_REPORT">
+        <strong>분석 및 수정 보고서</strong>
+        <span>SRAM 매퍼 충돌, 호수의 신전 무한 루프, 세이브 복사 문제, 코어별 세이브 형식</span>
       </a>
-      <a class="doc-card" href="report.html?doc=CONTROLS_IMPROVEMENT_REPORT">
-        <strong>🎮 조작 개선 (AltControls) 보고서</strong>
-        <span>원작 방향 처리 루틴 분석과 점프 테이블 패치 상세</span>
+      <a href="report.html?doc=CONTROLS_IMPROVEMENT_REPORT">
+        <strong>조작 개선 보고서</strong>
+        <span>원작 방향 처리 루틴 분석과 점프 테이블 수정 내용</span>
       </a>
     </div>
   </section>
 
-  <section class="box" id="credits">
-    <h2><span class="gem"></span>크레딧 &amp; 고지</h2>
-    <p>원작 © SEGA / Climax Entertainment. 2013 한글 패치는 Cyzero님의 작업입니다. AltControls 방식은 해외 롬해킹 커뮤니티(Jon Najar, M.I.J.E.T.)의 방식을 참고했습니다.</p>
-    <p class="note">이 저장소는 롬 파일을 배포하지 않습니다. 정품을 소유한 분이 직접 덤프한 롬에만 사용해 주세요.</p>
+  <section class="window talk" id="credits">
+    <h2 class="label">크레딧</h2>
+    <p style="margin-top:10px">원작은 SEGA와 Climax Entertainment, 2013년 한글 패치는 Cyzero님의 작업입니다. 개선 조작은 Jon Najar, M.I.J.E.T.의 Alternate Controls 방식을 참고했습니다.</p>
+    <p class="muted">비공식 팬 패치이며 롬 파일은 배포하지 않습니다.</p>
   </section>
 </main>
 
 <footer>
-  <div class="ground"></div>
-  <a href="https://github.com/sprknd/landstalker-fix-analoguepocket">GitHub 저장소</a> · 비공식 팬 패치
+  <a href="https://github.com/sprknd/landstalker-fix-analoguepocket">GitHub 저장소</a>
 </footer>
 
+<script>
+// Type out the hero line like the in-game text box.
+(function () {
+  var el = document.getElementById("typed");
+  if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var text = el.textContent, i = 0;
+  el.style.minHeight = el.offsetHeight + "px";
+  el.textContent = "";
+  (function tick() {
+    el.textContent = text.slice(0, ++i);
+    if (i < text.length) setTimeout(tick, 35);
+  })();
+})();
+</script>
 <script src="patcher.js"></script>
 </body>
 </html>

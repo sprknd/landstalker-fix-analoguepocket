@@ -91,19 +91,19 @@
   function loadFile(file) {
     if (!file) return;
     rom = null; btn.disabled = true; setStatus(result, "");
-    setStatus(status, "읽는 중… " + file.name);
+    setStatus(status, "읽는 중: " + file.name);
     var reader = new FileReader();
     reader.onload = function () {
       var u8 = new Uint8Array(reader.result), c = crc32(u8);
       if (c === BASE_CRC) {
         rom = u8; btn.disabled = false;
-        setStatus(status, "✔ 확인 완료: 2013 한글 패치 롬 (CRC32 " + hex(c) + ")", "ok");
+        setStatus(status, "2013 한글 패치 롬이 맞습니다 (CRC32 " + hex(c) + ")", "ok");
       } else if (c === JAPAN_CRC) {
-        setStatus(status, "✘ 일본판 원본 롬입니다 (CRC32 " + hex(c) + "). 먼저 2013년 한글 패치(v20130927)를 적용한 롬이 필요합니다.", "err");
+        setStatus(status, "일본판 원본 롬입니다 (CRC32 " + hex(c) + "). 2013년 한글 패치를 먼저 적용한 롬이 필요합니다.", "err");
       } else if (c === PATCHES.alt.crc || c === PATCHES.vanilla.crc) {
-        setStatus(status, "이미 v1.3 패치가 적용된 롬입니다 (CRC32 " + hex(c) + "). 그대로 사용하시면 됩니다.", "ok");
+        setStatus(status, "이미 v1.3 패치가 적용된 롬입니다 (CRC32 " + hex(c) + "). 그대로 쓰시면 됩니다.", "ok");
       } else {
-        setStatus(status, "✘ 지원하지 않는 롬입니다 (CRC32 " + hex(c) + ", " + u8.length.toLocaleString() + " bytes). 필요한 CRC32: " + hex(BASE_CRC), "err");
+        setStatus(status, "이 롬에는 적용할 수 없습니다 (CRC32 " + hex(c) + ", " + u8.length.toLocaleString() + " bytes). 필요한 CRC32: " + hex(BASE_CRC), "err");
       }
     };
     reader.onerror = function () { setStatus(status, "파일을 읽을 수 없습니다.", "err"); };
@@ -129,9 +129,9 @@
       a.href = url; a.download = p.name;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-      setStatus(result, "✔ 완성! " + p.name + " (CRC32 " + hex(crc32(out)) + ") 다운로드를 시작했습니다.", "ok");
+      setStatus(result, "다운로드를 시작했습니다: " + p.name + " (CRC32 " + hex(crc32(out)) + ")", "ok");
     } catch (err) {
-      setStatus(result, "✘ " + err.message, "err");
+      setStatus(result, err.message, "err");
     }
   });
 })();

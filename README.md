@@ -1,6 +1,6 @@
-# 랜드스토커 (한글 패치판) 통합 버그 수정 패치 v1.3
+# 랜드스토커 실기기 패치 v1.3
 
-메가드라이브 ARPG 『랜드스토커 - 황제의 보물 (Landstalker - Koutei no Zaihou)』 **2013년 한글 패치판(v20130927)**의 치명적 버그들을 수정하여, **Analogue Pocket (openFPGA)**·실기·플래시카트·정확도 높은 에뮬레이터에서 정상 구동되도록 만든 **BPS 델타 패치**입니다.
+메가드라이브 ARPG 『랜드스토커 - 황제의 보물 (Landstalker - Koutei no Zaihou)』 **2013년 한글 패치판(v20130927)**의 치명적 버그들을 수정하여, **Analogue Pocket (openFPGA)**, 실기, 플래시카트, 정확도 높은 에뮬레이터에서 정상 구동되도록 만든 **BPS 델타 패치**입니다.
 
 🌐 **웹 패처 & 안내 페이지: https://sprknd.github.io/landstalker-fix-analoguepocket/**
 (브라우저에서 바로 패치할 수 있고, 롬은 서버로 전송되지 않습니다)
@@ -28,7 +28,7 @@
 | MD5 | `7bf934a8cb994905cb84f72bfd013731` |
 | SHA-1 | `af6b4f01ce54291c73bce13618dc15e81c68e5e4` |
 
-BPS 포맷은 원본·결과 CRC32를 내장하고 있어 잘못된 롬에 적용하면 자동으로 거부됩니다.
+BPS 포맷은 원본과 결과의 CRC32를 내장하고 있어 잘못된 롬에 적용하면 자동으로 거부됩니다.
 
 ## 3. 패치 적용 방법
 
@@ -55,7 +55,7 @@ python3 tools/bps.py apply "Landstalker - Koutei no Zaihou (J-K v20130927).md" \
 ## 4. 해결된 주요 버그
 
 1. **Analogue Pocket / 실기 부팅 블랙스크린 및 프리징 (SRAM 매퍼 충돌)**
-   2MB 초과 카트리지에서 `$A130F1`이 상시 SRAM 모드로 켜져 있어 폰트/대사 롬 영역 접근 시 다운되던 문제를, 세이브·로드 순간에만 SRAM을 여닫는 트랜잭션 핸들러(`0x1FFB00` 블록)로 재구축하여 해결. 리셋 벡터(`0x0005E4`) 복구 및 대사 렌더러 내 뱅크 전환 잔재 제거.
+   2MB 초과 카트리지에서 `$A130F1`이 상시 SRAM 모드로 켜져 있어 폰트/대사 롬 영역 접근 시 다운되던 문제를, 세이브와 로드 순간에만 SRAM을 여닫는 트랜잭션 핸들러(`0x1FFB00` 블록)로 재구축하여 해결. 리셋 벡터(`0x0005E4`) 복구 및 대사 렌더러 내 뱅크 전환 잔재 제거.
 2. **호수의 신전(맵 305) 세이브 로드 프리징 (장소명 렌더링 무한 루프)**
    문자열 90번 "호수의 신전" 길이 바이트 오타(`0x0B`→`0x0C`)와 "등대의 동굴" 누락 공백 수정. 홀수 길이 문자열에서 `dbra` 종료 조건을 건너뛰던 폰트 출력 루틴(`0x223000`)을 글자 수 단위 카운터로 방어적 재작성.
 3. **세이브 슬롯 "복사하기" 미동작 (SRAM 쓰기 금지 플래그)**
@@ -74,8 +74,8 @@ python3 tools/bps.py apply "Landstalker - Koutei no Zaihou (J-K v20130927).md" \
 
 GitHub Page에서도 볼 수 있습니다.
 
-- [분석 및 수정 종합 보고서](docs/ANALYSIS_AND_FIX_REPORT.md) · [웹에서 보기](https://sprknd.github.io/landstalker-fix-analoguepocket/report.html?doc=ANALYSIS_AND_FIX_REPORT)
-- [조작 개선 (AltControls) 보고서](docs/CONTROLS_IMPROVEMENT_REPORT.md) · [웹에서 보기](https://sprknd.github.io/landstalker-fix-analoguepocket/report.html?doc=CONTROLS_IMPROVEMENT_REPORT)
+- [분석 및 수정 종합 보고서](docs/ANALYSIS_AND_FIX_REPORT.md), [웹에서 보기](https://sprknd.github.io/landstalker-fix-analoguepocket/report.html?doc=ANALYSIS_AND_FIX_REPORT)
+- [조작 개선 (AltControls) 보고서](docs/CONTROLS_IMPROVEMENT_REPORT.md), [웹에서 보기](https://sprknd.github.io/landstalker-fix-analoguepocket/report.html?doc=CONTROLS_IMPROVEMENT_REPORT)
 
 ## 7. 세이브 변환 유틸리티 (`convert_save.py`)
 

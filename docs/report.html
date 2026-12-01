@@ -3,35 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>기술 문서 · Landstalker 한글판 수정 패치</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<title>기술 문서 | 랜드스토커 실기기 패치</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neodgm/neodgm-webfont@1.600/neodgm/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neodgm/neodgm-webfont@1.600/neodgm_code/style.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="topbar">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="heart" viewBox="0 0 7 6"><path shape-rendering="crispEdges" fill="#ff7fb4" d="M1 0h2v1H1zM4 0h2v1H4zM0 1h7v2H0zM1 3h5v1H1zM2 4h3v1H2zM3 5h1v1H3z"/></symbol>
+</svg>
+
+<header class="hud">
   <div class="wrap">
-    <a class="brand" href="./">LANDSTALKER FIX</a>
+    <span class="hearts" aria-hidden="true"><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg></span>
+    <a class="brand" href="./">랜드스토커 실기기 패치</a>
     <nav>
       <a href="./#patcher">웹 패처</a>
       <a href="report.html?doc=ANALYSIS_AND_FIX_REPORT">분석 보고서</a>
       <a href="report.html?doc=CONTROLS_IMPROVEMENT_REPORT">조작 개선 보고서</a>
     </nav>
+    <span class="gold">v1.3</span>
   </div>
 </header>
 
 <main class="wrap">
-  <section class="box">
-    <a class="toc-back" href="./#docs">◀ 문서 목록으로</a>
-    <article class="md" id="content">불러오는 중…</article>
-  </section>
+  <a class="back" href="./#docs">◀ 문서 목록</a>
+  <article class="md window" id="content">불러오는 중</article>
 </main>
 
 <footer>
-  <div class="ground"></div>
-  <a href="https://github.com/sprknd/landstalker-fix-analoguepocket">GitHub 저장소</a> · 비공식 팬 패치
+  <a href="https://github.com/sprknd/landstalker-fix-analoguepocket">GitHub 저장소</a>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
@@ -39,12 +41,12 @@
 <script>
 (function () {
   var DOCS = {
-    ANALYSIS_AND_FIX_REPORT: "분석 및 수정 종합 보고서",
-    CONTROLS_IMPROVEMENT_REPORT: "조작 개선 (AltControls) 보고서"
+    ANALYSIS_AND_FIX_REPORT: "분석 및 수정 보고서",
+    CONTROLS_IMPROVEMENT_REPORT: "조작 개선 보고서"
   };
   var key = new URLSearchParams(location.search).get("doc");
   if (!DOCS[key]) key = "ANALYSIS_AND_FIX_REPORT";
-  document.title = DOCS[key] + " · Landstalker 한글판 수정 패치";
+  document.title = DOCS[key] + " | 랜드스토커 실기기 패치";
   var el = document.getElementById("content");
   fetch(key + ".md")
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
