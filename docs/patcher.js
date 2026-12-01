@@ -1,4 +1,4 @@
-/* In-browser BPS patcher. The ROM never leaves your computer. */
+/* In-browser BPS patcher. */
 (function () {
   "use strict";
 

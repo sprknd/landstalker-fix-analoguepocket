@@ -3,7 +3,6 @@
 메가드라이브 ARPG 『랜드스토커 - 황제의 보물 (Landstalker - Koutei no Zaihou)』 **2013년 한글 패치판(v20130927)**의 치명적 버그들을 수정하여, **Analogue Pocket (openFPGA)**, 실기, 플래시카트, 정확도 높은 에뮬레이터에서 정상 구동되도록 만든 **BPS 델타 패치**입니다.
 
 🌐 **웹 패처 & 안내 페이지: https://sprknd.github.io/landstalker-fix-analoguepocket/**
-(브라우저에서 바로 패치할 수 있고, 롬은 서버로 전송되지 않습니다)
 
 > ⚠️ 이 저장소는 **롬 파일을 포함하지 않습니다.** 직접 보유한 롬에 패치를 적용해 주세요.
 
