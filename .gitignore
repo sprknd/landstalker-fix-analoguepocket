@@ -1,0 +1,28 @@
+# Python / OS
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# ROMs — never commit (only BPS delta patches in patches/ are distributed)
+*.md
+!README.md
+!docs/*.md
+*.bin
+*.gen
+*.smd
+*.rom
+*.zip
+*.7z
+original_roms/
+rom_backups/
+
+# Saves & emulator
+*.sav
+*.srm
+*.orig_*
+*.backup*
+*emergency_backup
+save_backups/
+emulator/
+.claude/

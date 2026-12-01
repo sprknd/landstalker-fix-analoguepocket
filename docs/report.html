@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기술 문서 · Landstalker 한글판 수정 패치</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">LANDSTALKER FIX</a>
+    <nav>
+      <a href="./#patcher">웹 패처</a>
+      <a href="report.html?doc=ANALYSIS_AND_FIX_REPORT">분석 보고서</a>
+      <a href="report.html?doc=CONTROLS_IMPROVEMENT_REPORT">조작 개선 보고서</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="box">
+    <a class="toc-back" href="./#docs">◀ 문서 목록으로</a>
+    <article class="md" id="content">불러오는 중…</article>
+  </section>
+</main>
+
+<footer>
+  <div class="ground"></div>
+  <a href="https://github.com/sprknd/landstalker-fix-analoguepocket">GitHub 저장소</a> · 비공식 팬 패치
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script>
+(function () {
+  var DOCS = {
+    ANALYSIS_AND_FIX_REPORT: "분석 및 수정 종합 보고서",
+    CONTROLS_IMPROVEMENT_REPORT: "조작 개선 (AltControls) 보고서"
+  };
+  var key = new URLSearchParams(location.search).get("doc");
+  if (!DOCS[key]) key = "ANALYSIS_AND_FIX_REPORT";
+  document.title = DOCS[key] + " · Landstalker 한글판 수정 패치";
+  var el = document.getElementById("content");
+  fetch(key + ".md")
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function (md) { el.innerHTML = DOMPurify.sanitize(marked.parse(md)); })
+    .catch(function () {
+      el.innerHTML = '문서를 불러오지 못했습니다. <a href="https://github.com/sprknd/landstalker-fix-analoguepocket/blob/main/docs/' + key + '.md">GitHub에서 보기</a>';
+    });
+})();
+</script>
+</body>
+</html>
