@@ -234,7 +234,7 @@ pre code { word-break: normal; }
 .docs a strong { font-weight: normal; color: var(--gold); display: block; }
 .docs a span { color: var(--muted); }
 
-main.wrap { padding-bottom: 48px; }
+footer { padding: 8px 0 48px; color: var(--muted); text-align: center; }
 .disclaimer { margin: 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
 .disclaimer li + li { margin-top: 4px; }
 
