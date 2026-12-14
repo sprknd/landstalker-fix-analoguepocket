@@ -23,11 +23,11 @@
       <a href="#patcher">웹 패처</a>
       <a href="#fixes">수정 내역</a>
       <a href="#guide">적용 방법</a>
-      <a href="#pocket">포켓</a>
       <a href="#docs">기술 문서</a>
     </nav>
     <span class="gold">v1.3</span>
   </div>
+  <a class="gh-ribbon" href="https://github.com/sprknd/landstalker-fix-analoguepocket" rel="noopener"><span>View on GitHub</span></a>
 </header>
 
 <main class="wrap">
@@ -151,18 +151,6 @@ python3 tools/bps.py apply "Landstalker - Koutei no Zaihou (J-K v20130927).md" \
     <p class="muted">BPS 파일에는 원본과 결과의 CRC32가 들어 있어서, 다른 롬에 적용하려 하면 패처가 거부합니다.</p>
   </section>
 
-  <section class="window talk" id="pocket">
-    <h2 class="label">Analogue Pocket에서 하기</h2>
-    <ol class="guide" style="margin-top:10px">
-      <li>패치한 <code>.md</code> 파일을 SD 카드의 Genesis 코어 롬 폴더(보통 <code>Assets/genesis/common/</code>)에 넣습니다.</li>
-      <li>openFPGA 메뉴에서 Genesis 코어를 실행하고 롬을 불러옵니다.</li>
-      <li>예전 세이브 파일은 이름만 새 롬과 맞춰 주면 그대로 이어서 할 수 있습니다.</li>
-    </ol>
-    <h3>코어를 바꿨더니 세이브가 안 보일 때</h3>
-    <p>ericlewis 코어와 Spiritualized 코어는 세이브 형식이 다릅니다. 저장소의 <code>convert_save.py</code>로 변환하면 됩니다.</p>
-<pre><code>python3 convert_save.py "savefile.sav"</code></pre>
-  </section>
-
   <section class="window" id="docs">
     <h2 class="label">기술 문서</h2>
     <div class="docs" style="margin-top:10px">
@@ -179,13 +167,20 @@ python3 tools/bps.py apply "Landstalker - Koutei no Zaihou (J-K v20130927).md" \
 
   <section class="window talk" id="credits">
     <h2 class="label">크레딧</h2>
-    <p style="margin-top:10px">원작은 SEGA와 Climax Entertainment, 2013년 한글 패치는 Cyzero님의 작업입니다. 개선 조작은 Jon Najar, M.I.J.E.T.의 Alternate Controls 방식을 참고했습니다.</p>
-    <p class="muted">비공식 팬 패치이며 롬 파일은 배포하지 않습니다.</p>
+    <p style="margin-top:10px">원작은 SEGA와 Climax Entertainment, 2013년 한글 패치는 Cyzero님의 작업입니다. 개선 조작은 Jon Najar, M.I.J.E.T.의 Alternate Controls 방식을 참고했습니다. 이번 실기기 수정 패치는 <a href="https://superkind.app" rel="noopener">superkind studio</a>에서 만들었습니다.</p>
+    <h3>면책 조항</h3>
+    <ul class="disclaimer">
+      <li>비공식 팬 패치입니다. SEGA, Climax Entertainment, Analogue와는 아무 관계가 없으며 이들로부터 승인이나 지원을 받지 않았습니다.</li>
+      <li>랜드스토커(Landstalker)와 관련된 상표, 저작권은 각 권리자에게 있습니다.</li>
+      <li>롬 파일은 배포하지 않습니다. 정품을 가진 분이 직접 덤프한 롬에만 사용해 주세요.</li>
+      <li>패치는 있는 그대로 제공되며 어떤 보증도 하지 않습니다. 사용하다 생긴 세이브 손상, 데이터 손실, 기기 문제는 책임지지 않으니 적용 전에 롬과 세이브 파일을 꼭 백업해 두세요.</li>
+      <li>웹 패처는 브라우저 안에서만 동작하며 고른 롬 파일을 어디에도 전송하지 않습니다.</li>
+    </ul>
   </section>
 </main>
 
 <footer>
-  <a href="https://github.com/sprknd/landstalker-fix-analoguepocket">GitHub 저장소</a>
+  만든 곳 <a href="https://superkind.app" rel="noopener">superkind studio</a>
 </footer>
 
 <script>
