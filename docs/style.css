@@ -62,6 +62,9 @@ code {
 .hud nav a { color: #e6e1ff; text-decoration: none; white-space: nowrap; text-shadow: 1px 1px 0 #000; }
 .hud nav a:hover { color: var(--gold); }
 .hud .gold { color: var(--gold); white-space: nowrap; text-shadow: 1px 1px 0 #000; flex: none; }
+.hud .studio { display: flex; align-items: center; gap: 6px; flex: none; color: #fff; text-decoration: none; white-space: nowrap; text-shadow: 1px 1px 0 #000; }
+.hud .studio img { width: 18px; height: 18px; display: block; image-rendering: pixelated; }
+.hud .studio:hover { color: var(--gold); }
 
 /* "View on GitHub" corner ribbon, pinned to the right end of the status bar */
 .gh-ribbon {
@@ -231,7 +234,7 @@ pre code { word-break: normal; }
 .docs a strong { font-weight: normal; color: var(--gold); display: block; }
 .docs a span { color: var(--muted); }
 
-footer { padding: 8px 0 48px; color: var(--muted); text-align: center; }
+main.wrap { padding-bottom: 48px; }
 .disclaimer { margin: 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
 .disclaimer li + li { margin-top: 4px; }
 
@@ -251,6 +254,11 @@ footer { padding: 8px 0 48px; color: var(--muted); text-align: center; }
   .hero h1 { font-size: 24px; }
   .window { padding: 22px 16px 22px; }
   .hud nav { gap: 12px; }
+  .hud .hearts { display: none; }
+  .hud .studio { order: 1; }
+  .hud nav { order: 2; }
+  .hud .gold { order: 3; }
+  .hud .studio:has(img) span { display: none; }
 }
 .status:empty { min-height: 0; margin: 0; }
 .keymap { display: block; width: 100%; max-width: 360px; height: auto; margin: 10px 0; }
