@@ -63,7 +63,7 @@ code {
 .hud nav a:hover { color: var(--gold); }
 .hud .gold { color: var(--gold); white-space: nowrap; text-shadow: 1px 1px 0 #000; flex: none; }
 .hud .studio { display: flex; align-items: center; gap: 6px; flex: none; color: #fff; text-decoration: none; white-space: nowrap; text-shadow: 1px 1px 0 #000; }
-.hud .studio img { width: 18px; height: 18px; display: block; image-rendering: pixelated; }
+.hud .studio img { width: 20px; height: 20px; display: block; border-radius: 3px; box-shadow: 0 0 0 1px #000; }
 .hud .studio:hover { color: var(--gold); }
 
 /* "View on GitHub" corner ribbon, pinned to the right end of the status bar */
