@@ -62,6 +62,29 @@ code {
 .hud nav a { color: #e6e1ff; text-decoration: none; white-space: nowrap; text-shadow: 1px 1px 0 #000; }
 .hud nav a:hover { color: var(--gold); }
 .hud .gold { color: var(--gold); white-space: nowrap; text-shadow: 1px 1px 0 #000; flex: none; }
+.hud .studio { display: flex; align-items: center; gap: 6px; flex: none; color: #fff; text-decoration: none; white-space: nowrap; text-shadow: 1px 1px 0 #000; }
+.hud .studio img { width: 20px; height: 20px; display: block; border-radius: 3px; box-shadow: 0 0 0 1px #000; }
+.hud .studio:hover { color: var(--gold); }
+
+/* "View on GitHub" corner ribbon, pinned to the right end of the status bar */
+.gh-ribbon {
+  position: absolute; top: 0; right: 0;
+  width: 120px; height: 120px; overflow: hidden;
+  pointer-events: none; text-decoration: none;
+}
+.gh-ribbon span {
+  position: absolute; top: 32px; right: -48px; width: 180px;
+  transform: rotate(45deg);
+  display: block; text-align: center; pointer-events: auto;
+  padding: 3px 0; font-size: 13px; line-height: 1.6; white-space: nowrap;
+  color: #000; background: var(--gold);
+  border-top: 2px solid #000; border-bottom: 2px solid #000;
+  box-shadow: 0 -2px 0 #fff3a6, 0 2px 0 var(--gold-lo), 2px 4px 0 rgba(0,0,0,.6);
+}
+.gh-ribbon:hover span, .gh-ribbon:focus-visible span { background: #fff3a6; }
+@media (max-width: 1120px) {
+  .hud .wrap { max-width: none; margin: 0 112px 0 max(0px, calc((100% - 880px) / 2)); }
+}
 
 /* ---------- dialog window ---------- */
 .window {
@@ -212,6 +235,8 @@ pre code { word-break: normal; }
 .docs a span { color: var(--muted); }
 
 footer { padding: 8px 0 48px; color: var(--muted); text-align: center; }
+.disclaimer { margin: 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
+.disclaimer li + li { margin-top: 4px; }
 
 /* ---------- rendered markdown (report page) ---------- */
 .md h1 { font-size: 24px; font-weight: normal; line-height: 1.5; margin: 0 0 18px; color: #fff; text-shadow: 2px 2px 0 var(--blue); }
@@ -229,6 +254,11 @@ footer { padding: 8px 0 48px; color: var(--muted); text-align: center; }
   .hero h1 { font-size: 24px; }
   .window { padding: 22px 16px 22px; }
   .hud nav { gap: 12px; }
+  .hud .hearts { display: none; }
+  .hud .studio { order: 1; }
+  .hud nav { order: 2; }
+  .hud .gold { order: 3; }
+  .hud .studio:has(img) span { display: none; }
 }
 .status:empty { min-height: 0; margin: 0; }
 .keymap { display: block; width: 100%; max-width: 360px; height: auto; margin: 10px 0; }
